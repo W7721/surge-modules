@@ -1,0 +1,12 @@
+#!name=哔哩哔哩跳轻哩
+#!desc=浏览器打开哔哩哔哩视频、番剧、UP 主页、直播间、首页链接时，自动跳转到轻哩打开。需开启 MitM。由 Loon 插件转换为 Surge 模块。
+#!author=衍远（原作）；Surge 转换：W7721
+#!homepage=https://github.com/Yanyuan324/YanYuan-lilite-plugins
+#!icon=https://raw.githubusercontent.com/Yanyuan324/YanYuan-lilite-plugins/main/loon/icon.png
+#!category=哔哩哔哩
+
+[Script]
+哔哩哔哩跳轻哩 = type=http-request, pattern=^https?://(www\.|m\.|space\.|live\.)?bilibili\.com/(video/BV|bangumi/play/(ep|ss)|space/|live/|\d+|/?(\?.*)?$), requires-body=false, max-size=0, timeout=5, script-path=https://raw.githubusercontent.com/W7721/surge-modules/main/bilibili-to-lilite.js
+
+[MITM]
+hostname = %APPEND% bilibili.com, www.bilibili.com, m.bilibili.com, space.bilibili.com, live.bilibili.com
